@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b1b"><meta name="description" content="Your private offline-first M.Tech planner and project companion.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>MTech Companion</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brandmark">M</div><div><strong>Air-Writing Project Planner</strong><small>PERSONAL EDITION</small></div></div><button id="installBtn" class="ghost" hidden>Install app</button></header>
+<main id="app">
+<section class="hero"><div class="eyebrow">BUILD · MEASURE · IMPROVE</div><h1>Your final-year project.<br>Your own pace.</h1><p>Air-Writing learning roadmap, morning routine and an empty workspace for your own tasks.</p><div class="progressline"><div class="track"><span id="overallBar"></span></div><b id="overallPct">0%</b></div><small id="overallText">0 of 0 deliverables completed</small></section>
+<section class="stats"><article><span>Pending</span><b id="pendingCount">0</b></article><article><span>Completed</span><b id="doneCount">0</b></article><article><span>Roadmap weeks</span><b>44</b></article></section>
+<nav class="tabs" aria-label="Main navigation"><button class="active" data-tab="plan">Project plan</button><button data-tab="schedule">Weekly slots</button><button data-tab="routine">Morning routine</button><button data-tab="tasks">My to-do</button></nav>
+<section id="view"></section>
+</main>
+<button id="addFab" class="fab" aria-label="Add deliverable">＋</button>
+<dialog id="taskDialog"><form id="taskForm" method="dialog"><div class="dialogHead"><h2 id="dialogTitle">Add my task</h2><button type="button" class="iconbtn" id="closeDialog">✕</button></div>
+<label>Deliverable / task<input id="taskTitle" required maxlength="140" placeholder="e.g. Implement baseline model"></label>
+<label>Category<select id="taskCategory"><option>Personal</option><option>Project</option><option>Academic</option><option>Placement</option><option>Other</option></select></label>
+<label>Due date<input id="taskDue" type="date"></label>
+<label>Notes<textarea id="taskNotes" rows="3" placeholder="Optional notes"></textarea></label>
+<div class="dialogActions"><button type="button" id="deleteTask" class="danger" hidden>Delete</button><span></span><button type="submit" class="primary">Save task</button></div>
+</form></dialog>
+<footer><span>Private · Offline-first · No account</span><button id="backupBtn" class="textbtn">Export backup</button><label class="textbtn importLabel">Import backup<input id="importFile" type="file" accept="application/json"></label></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
